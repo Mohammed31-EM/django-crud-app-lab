@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}All Aliens{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/aliens/alien_list.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="list-header">
+    <h2>Aliens in the Omnitrix</h2>
+    <a href="{% url 'alien_create' %}" class="btn add-btn">+ Add Alien</a>
+  </div>
+
+  <div class="alien-grid">
+    {% for alien in aliens %}
+      <div class="alien-card">
+        {% if alien.image_url %}
+          <img src="{{ alien.image_url }}" alt="{{ alien.name }}" class="alien-thumb">
+        {% else %}
+          <img src="{% static 'images/heatblast.svg' %}" alt="Default Alien" class="alien-thumb">
+        {% endif %}
+        <h3><a href="{% url 'alien_detail' alien.pk %}">{{ alien.name }}</a></h3>
+        <p><strong>Species:</strong> {{ alien.species }}</p>
+        <p><strong>Planet:</strong> {{ alien.home_planet }}</p>
+      </div>
+    {% empty %}
+      <p>No aliens in the Omnitrix yet.</p>
+    {% endfor %}
+  </div>
+{% endblock %}

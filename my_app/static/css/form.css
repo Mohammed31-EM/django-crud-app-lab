@@ -1,0 +1,103 @@
+/* ===== Omnitrix Alien Form Styles ===== */
+
+body {
+    background: radial-gradient(circle at center, #0f172a, #000);
+    font-family: 'Orbitron', sans-serif;
+    color: #e6edf3;
+    margin: 0;
+    padding: 2rem;
+}
+
+/* Centered form card */
+.form-container {
+    max-width: 600px;
+    margin: 3rem auto;
+    background: #111;
+    border: 2px solid #10b981;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 0 20px #10b981;
+    animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Title */
+.form-container h2 {
+    color: #10b981;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
+    text-shadow: 0 0 8px #10b981, 0 0 16px #10b981;
+}
+
+/* Form fields */
+.alien-form p {
+    margin-bottom: 1.2rem;
+}
+
+.alien-form label {
+    display: block;
+    font-weight: bold;
+    color: #10b981;
+    margin-bottom: 0.3rem;
+}
+
+.alien-form input,
+.alien-form textarea,
+.alien-form select {
+    width: 100%;
+    padding: 0.6rem;
+    border: 2px solid #10b981;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #e6edf3;
+    font-size: 1rem;
+    outline: none;
+    transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+.alien-form input:focus,
+.alien-form textarea:focus,
+.alien-form select:focus {
+    border-color: #34d399;
+    box-shadow: 0 0 8px #10b981;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 0.6rem 1.2rem;
+    border-radius: 6px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.save-btn {
+    background: #10b981;
+    color: white;
+    border: none;
+    cursor: pointer;
+    margin-right: 0.8rem;
+}
+
+.save-btn:hover {
+    background: #059669;
+    transform: scale(1.05);
+}
+
+.cancel-btn {
+    background: #1e293b;
+    color: #e6edf3;
+    border: 2px solid #10b981;
+}
+
+.cancel-btn:hover {
+    background: #111;
+    transform: scale(1.05);
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

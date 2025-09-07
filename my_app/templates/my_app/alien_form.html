@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Alien Form{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/form.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="form-container">
+    <h2>{{ form.instance.pk|yesno:"Edit Alien,Add Alien" }}</h2>
+    <form method="post" class="alien-form">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="btn save-btn">Save</button>
+      <a href="{% url 'alien_list' %}" class="btn cancel-btn">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

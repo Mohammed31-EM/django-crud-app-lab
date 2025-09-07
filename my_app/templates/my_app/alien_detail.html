@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ alien.name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/aliens/alien_detail.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="alien-card">
+    <h2>{{ alien.name }}</h2>
+    <p><strong>Species:</strong> {{ alien.species }}</p>
+    <p><strong>Home Planet:</strong> {{ alien.home_planet }}</p>
+    <p><strong>Powers:</strong> {{ alien.power }}</p>
+
+    <div class="alien-image">
+      <img src="{% static alien.get_image_path %}" alt="{{ alien.name }}">
+    </div>
+
+    <div class="actions">
+      <a href="{% url 'alien_update' alien.pk %}" class="btn">Edit</a>
+      <a href="{% url 'alien_delete' alien.pk %}" class="btn danger">Delete</a>
+      <a href="{% url 'alien_list' %}" class="btn secondary">Back</a>
+    </div>
+  </div>
+{% endblock %}

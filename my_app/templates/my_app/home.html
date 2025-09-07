@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Home - Omnitrix{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+  <h2>Welcome to the Omnitrix Database</h2>
+  <p>Explore the aliens inside Ben’s watch!</p>
+{% endblock %}

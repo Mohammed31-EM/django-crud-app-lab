@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}About - BenTen App{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/about.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="about-container">
+    <h2>About This App</h2>
+    <p>
+      This Django CRUD app (codename <strong>BenTen</strong>) was built to practice:
+    </p>
+    <ul>
+      <li>URL routing</li>
+      <li>Full CRUD operations</li>
+      <li>Model associations</li>
+      <li>Authentication</li>
+    </ul>
+    <p>
+      Use the navigation bar above to explore <strong>Aliens</strong> or access the Admin panel.
+    </p>
+  </div>
+{% endblock %}

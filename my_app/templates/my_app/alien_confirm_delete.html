@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Delete {{ alien.name }}{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/aliens/alien_delete.css' %}">
+{% endblock %}
+
+{% block content %}
+  <div class="delete-container">
+    <h2>Danger Zone</h2>
+    <p>Are you sure you want to permanently delete <strong>{{ alien.name }}</strong> from the Omnitrix?</p>
+
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn danger-btn">Yes, delete</button>
+      <a href="{% url 'alien_detail' alien.pk %}" class="btn cancel-btn">Cancel</a>
+    </form>
+  </div>
+{% endblock %}
